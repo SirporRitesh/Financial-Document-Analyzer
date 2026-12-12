@@ -1,5 +1,6 @@
 import json
 
+import pytest
 from google.genai import errors
 
 from app.schemas import ReportData
@@ -75,3 +76,21 @@ def test_answers_that_do_not_match_the_schema_are_rejected(client, fake_gemini):
         fake_gemini.text = text
         assert upload(client, make_pdf()).status_code == 502
     assert client.get("/api/reports").json()["items"] == []
+
+
+@pytest.mark.parametrize(("code", "status"), [
+    (401, "UNAUTHENTICATED"), (403, "PERMISSION_DENIED"), (404, "NOT_FOUND"),
+])
+def test_a_rejected_key_or_model_is_not_blamed_on_the_document(
+    client, fake_gemini, caplog, code, status
+):
+    fake_gemini.error = errors.ClientError(
+        code, {"error": {"status": status, "message": "SECRET-DETAIL"}}
+    )
+
+    response = upload(client, make_pdf())
+
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Analysis is not configured correctly."}
+    assert f"status={code} reason={status}" in caplog.text
+    assert "SECRET-DETAIL" not in caplog.text

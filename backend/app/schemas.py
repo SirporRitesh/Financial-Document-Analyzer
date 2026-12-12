@@ -6,7 +6,7 @@ applied after parsing, to fit the database columns.
 """
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict
+from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict
 
 
 def _text(limit: int):
@@ -23,6 +23,8 @@ Name = _text(200)
 Category = _text(100)
 Short = _text(50)
 Long = _text(5000)
+# A model may answer "" where it means null.
+BlankAsNone = BeforeValidator(lambda v: None if isinstance(v, str) and not v.strip() else v)
 
 
 class Strict(BaseModel):
@@ -58,7 +60,7 @@ class CashflowItem(Strict):
 
 class ReportData(Strict):
     company_name: Name
-    ticker: Short | None
+    ticker: Annotated[Short | None, BlankAsNone]
     fiscal_period: Short
     executive_summary: Long
     metrics: list[Metric]

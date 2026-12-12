@@ -38,6 +38,7 @@ def test_real_sdk_request_keeps_the_key_in_a_header_and_sends_the_schema(client,
     [request] = sent
     assert request.headers["x-goog-api-key"] == "header-only-key"
     assert "header-only-key" not in str(request.url)
+    assert "authorization" not in request.headers  # an API key is never sent as a bearer token
     assert request.url.path.endswith("/models/gemini-3.6-flash:generateContent")
     config = json.loads(request.content)["generationConfig"]
     assert config["responseMimeType"] == "application/json"

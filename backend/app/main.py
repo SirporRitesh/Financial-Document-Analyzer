@@ -2,10 +2,12 @@ import logging
 import os
 import time
 import uuid
+from collections import Counter
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from sqlalchemy import or_, select
+from sqlalchemy.orm import selectinload
 
 from app import access, db, export, gemini, seed
 from app.pdf import MAX_FILE_SIZE, read_pdf
@@ -44,7 +46,18 @@ app.add_middleware(Guard, max_body_size=lambda: MAX_BODY_SIZE)
 def _summary(report: db.Report) -> dict:
     fields = ("id", "company_name", "ticker", "fiscal_period", "is_demo", "source_url",
               "created_at")
-    return {name: getattr(report, name) for name in fields}
+    summary = {name: getattr(report, name) for name in fields}
+    # Revenue if the report has it, otherwise whatever came first.
+    metric = next(
+        (m for m in report.metrics if m.name.lower() == "revenue"),
+        report.metrics[0] if report.metrics else None,
+    )
+    summary["headline"] = metric and {
+        name: getattr(metric, name) for name in ("name", "value", "unit", "yoy_change_pct")
+    }
+    severities = Counter(risk.severity for risk in report.risks)
+    summary["risk_counts"] = {level: severities[level] for level in ("high", "medium", "low")}
+    return summary
 
 
 def _detail(report: db.Report) -> dict:
@@ -88,6 +101,7 @@ def list_reports(
     query = (
         select(db.Report).where(_visible_to(request))
         .order_by(db.Report.id.desc()).limit(limit).offset(offset)
+        .options(selectinload(db.Report.metrics), selectinload(db.Report.risks))
     )
     with db.session() as s:
         return {"items": [_summary(report) for report in s.scalars(query)]}
@@ -145,6 +159,8 @@ def analyze_document(
             raise HTTPException(
                 503, "The analysis service is over quota. Please try again later."
             ) from None
+        if code in (401, 403, 404):  # our key or model name, not the reader's document
+            raise HTTPException(503, "Analysis is not configured correctly.") from None
         raise HTTPException(502, "The analysis service failed. Please try again.") from None
 
     with db.session() as s:

@@ -1,11 +1,10 @@
 # Financial Document Analyzer
 
-A FastAPI service that sends a company financial report (PDF) to Google Gemini, gets back
+A web app and FastAPI service that sends a company financial report (PDF) to Google Gemini, gets back
 structured data (metrics, risks, cash flow items), stores it in a database and serves it over
 a small API, with a CSV export for Power BI.
 
-**Current state:** API only. A web interface and a Power BI dashboard are planned and not
-built yet.
+**Current state:** runs locally. Deployment is planned and not done yet.
 
 ## Run it
 
@@ -21,6 +20,27 @@ uvicorn app.main:app --env-file ../.env
 ```
 
 Interactive API docs: http://127.0.0.1:8000/docs
+
+## Web interface
+
+React, TypeScript, Vite and Recharts: a report library, a report page with charts and risks, PDF
+upload and CSV download. Needs Node 22. With the API running:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:5173. `npm run build` writes static files to `frontend/dist/`; FastAPI does
+not serve them yet.
+
+## Power BI dashboard
+
+A one-page Power BI Desktop report built on the sample data: company and metric filters, value by
+company, year-on-year change and a detail table. See [powerbi/](powerbi/README.md).
+
+![Power BI dashboard showing revenue for the four sample companies](docs/powerbi-dashboard.png)
 
 ## API
 
@@ -73,3 +93,6 @@ pytest
 ```
 
 Tests use a fake Gemini client and need no API key. CI runs them on SQLite and MySQL 8.
+
+Frontend tests, from `frontend/`: `npm test` (Vitest) and `npx playwright test` (browser test
+against the real API with a fake Gemini client; run `npx playwright install chromium` once).

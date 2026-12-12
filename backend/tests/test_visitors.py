@@ -45,3 +45,14 @@ def test_guessable_tokens_are_replaced(client, fake_gemini):
 
 def test_unknown_report_is_not_found(client):
     assert client.get("/api/reports/999999").json() == {"detail": "Report not found."}
+
+
+def test_the_list_carries_headline_figures_and_risk_counts(client, fake_gemini):
+    upload(client, make_pdf())
+
+    [item] = client.get("/api/reports").json()["items"]
+
+    assert item["headline"] == {
+        "name": "Revenue", "value": 1200.5, "unit": "USD millions", "yoy_change_pct": 8.2
+    }
+    assert item["risk_counts"] == {"high": 1, "medium": 0, "low": 0}
