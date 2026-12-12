@@ -2,17 +2,18 @@ import logging
 import os
 import time
 import uuid
+from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
+from sqlalchemy import or_, select
 
-from app import gemini
-from app.pdf import read_pdf
+from app import access, db, export, gemini, seed
+from app.pdf import MAX_FILE_SIZE, read_pdf
+from app.web import Guard
 
 MAX_QUERY_LENGTH = 2000
-DEFAULT_QUERY = (
-    "Analyze this financial document for investment insights. "
-    "Return your answer as plain text only, without any formatting, bullet points, or markdown."
-)
+# The file plus the multipart framing and the query field.
+MAX_BODY_SIZE = MAX_FILE_SIZE + 64 * 1024
 
 # Logs go to stdout only. Never log keys, URLs, filenames, queries, document
 # contents or exception messages: any of them can carry user data or secrets.
@@ -23,7 +24,49 @@ for _name in ("httpx", "httpx2", "httpcore", "httpcore2", "google_genai"):
 logging.getLogger("pypdf").setLevel(logging.CRITICAL)
 logger = logging.getLogger("app")
 
-app = FastAPI(title="Financial Document Analyzer")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        db.upgrade()
+        seed.seed()
+    except Exception as error:
+        # A database error message can contain the connection URL.
+        logger.error("database setup failed error=%s", type(error).__name__)
+        raise RuntimeError("database setup failed; check DATABASE_URL") from None
+    yield
+
+
+app = FastAPI(title="Financial Document Analyzer", lifespan=lifespan)
+app.add_middleware(Guard, max_body_size=lambda: MAX_BODY_SIZE)
+
+
+def _summary(report: db.Report) -> dict:
+    fields = ("id", "company_name", "ticker", "fiscal_period", "is_demo", "source_url",
+              "created_at")
+    return {name: getattr(report, name) for name in fields}
+
+
+def _detail(report: db.Report) -> dict:
+    def rows(items, *names):
+        return [{name: getattr(item, name) for name in names} for item in items]
+
+    return _summary(report) | {
+        "executive_summary": report.executive_summary,
+        "model": report.model,
+        "metrics": rows(report.metrics, "name", "category", "value", "unit",
+                        "yoy_change_pct", "source_page"),
+        "risks": rows(report.risks, "category", "severity", "summary"),
+        "cashflow_items": rows(report.cashflow_items, "label", "amount", "direction"),
+    }
+
+
+def _visible_to(request: Request):
+    """Demo reports are public; an upload is visible only with its owner's token."""
+    token = access.read_token(request)
+    if not token:
+        return db.Report.is_demo
+    return or_(db.Report.is_demo, db.Report.owner_hash == access.digest(token))
 
 
 @app.get("/")
@@ -36,10 +79,45 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/analyze")
+@app.get("/api/reports")
+def list_reports(
+    request: Request,
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+):
+    query = (
+        select(db.Report).where(_visible_to(request))
+        .order_by(db.Report.id.desc()).limit(limit).offset(offset)
+    )
+    with db.session() as s:
+        return {"items": [_summary(report) for report in s.scalars(query)]}
+
+
+@app.get("/api/reports/{report_id}")
+def get_report(report_id: int, request: Request):
+    query = select(db.Report).where(db.Report.id == report_id, _visible_to(request))
+    with db.session() as s:
+        report = s.scalar(query)
+        if not report:
+            raise HTTPException(404, "Report not found.")
+        return _detail(report)
+
+
+@app.get("/api/export/metrics.csv")
+def export_metrics():
+    return Response(
+        export.metrics_csv(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="metrics.csv"'},
+    )
+
+
+@app.post("/api/analyze", status_code=201)
 def analyze_document(
+    request: Request,
+    response: Response,
     file: UploadFile = File(...),
-    query: str = Form(DEFAULT_QUERY, max_length=MAX_QUERY_LENGTH),
+    query: str = Form("", max_length=MAX_QUERY_LENGTH),
 ):
     """Analyze an uploaded PDF. A sync handler, so a slow model call does not block others."""
     started = time.perf_counter()
@@ -51,24 +129,37 @@ def analyze_document(
         logger.error("analysis unavailable: GEMINI_API_KEY is not set")
         raise HTTPException(503, "Analysis is not configured.")
 
+    token = access.read_token(request) or access.new_token()
+    access.reserve_analysis(token, request.client.host if request.client else "")
+
     model = gemini.get_model()
     try:
-        analysis = gemini.analyze(api_key, model, pdf, query)
+        data = gemini.analyze(api_key, model, pdf, query)
     except Exception as error:
+        code = getattr(error, "code", None)
         logger.error(
-            "analysis failed id=%s error=%s status=%s",
-            request_id, type(error).__name__, getattr(error, "code", None),
+            "analysis failed id=%s error=%s status=%s reason=%s",
+            request_id, type(error).__name__, code, getattr(error, "status", None),
         )
+        if code == 429:
+            raise HTTPException(
+                503, "The analysis service is over quota. Please try again later."
+            ) from None
         raise HTTPException(502, "The analysis service failed. Please try again.") from None
 
-    seconds = time.perf_counter() - started
-    logger.info("analysis done id=%s bytes=%d seconds=%.2f", request_id, len(pdf), seconds)
-    return {
-        "status": "success",
-        "query": query,
-        "analysis": analysis,
-        "model": model,
-        "file_processed": file.filename,
-        "file_id": request_id,
-        "processing_time": f"{seconds:.2f}s",
-    }
+    with db.session() as s:
+        report = db.new_report(data, owner_hash=access.digest(token), model=model)
+        s.add(report)
+        s.commit()
+        body = _detail(report)
+
+    response.headers[access.HEADER] = token
+    response.set_cookie(
+        access.COOKIE, token, max_age=60 * 60 * 24 * 365, httponly=True, samesite="lax",
+        secure=request.url.scheme == "https",
+    )
+    logger.info(
+        "analysis done id=%s bytes=%d seconds=%.2f",
+        request_id, len(pdf), time.perf_counter() - started,
+    )
+    return body
