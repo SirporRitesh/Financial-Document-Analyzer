@@ -30,3 +30,9 @@ def test_rejects_answers_outside_the_schema(changes):
 
 def test_long_text_is_cut_to_the_column_size():
     assert len(parse(company_name="x" * 500).company_name) == 200
+
+
+@pytest.mark.parametrize("blank", ["", "  "])
+def test_a_blank_ticker_means_no_ticker(blank):
+    # Models sometimes answer "" instead of null for a company that isn't listed.
+    assert parse(ticker=blank).ticker is None

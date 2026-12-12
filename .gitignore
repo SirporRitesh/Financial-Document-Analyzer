@@ -41,3 +41,9 @@ outputs/
 # Local databases
 *.db
 *.sqlite3
+
+# Frontend
+node_modules/
+dist/
+test-results/
+playwright-report/

@@ -1,0 +1,28 @@
+report_id,company_name,ticker,fiscal_period,metric_id,metric_name,metric_category,value,unit,yoy_change_pct,source_page,source_url
+4,Alphabet Inc.,GOOGL,FY2025,22,Revenue,income_statement,402836.0,USD millions,15.1,,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+4,Alphabet Inc.,GOOGL,FY2025,23,Operating income,income_statement,129039.0,USD millions,14.8,,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+4,Alphabet Inc.,GOOGL,FY2025,24,Net income,income_statement,132170.0,USD millions,32.0,,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+4,Alphabet Inc.,GOOGL,FY2025,25,Diluted EPS,income_statement,10.81,USD per share,34.5,,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+4,Alphabet Inc.,GOOGL,FY2025,26,Operating cash flow,cash_flow,164713.0,USD millions,31.5,,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+4,Alphabet Inc.,GOOGL,FY2025,27,Cash and cash equivalents,balance_sheet,30708.0,USD millions,30.9,,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+1,Apple Inc.,AAPL,FY2026,1,Revenue,income_statement,478834.0,USD millions,15.1,,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+1,Apple Inc.,AAPL,FY2026,2,Gross profit,income_statement,233602.0,USD millions,19.7,,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+1,Apple Inc.,AAPL,FY2026,3,Operating income,income_statement,158063.0,USD millions,18.8,,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+1,Apple Inc.,AAPL,FY2026,4,Net income,income_statement,132175.0,USD millions,18.0,,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+1,Apple Inc.,AAPL,FY2026,5,Diluted EPS,income_statement,8.98,USD per share,20.4,,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+1,Apple Inc.,AAPL,FY2026,6,Operating cash flow,cash_flow,145097.0,USD millions,30.2,,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+1,Apple Inc.,AAPL,FY2026,7,Cash and cash equivalents,balance_sheet,36305.0,USD millions,1.0,,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+2,Microsoft Corporation,MSFT,FY2026,8,Revenue,income_statement,331839.0,USD millions,17.8,,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+2,Microsoft Corporation,MSFT,FY2026,9,Gross profit,income_statement,225465.0,USD millions,16.3,,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+2,Microsoft Corporation,MSFT,FY2026,10,Operating income,income_statement,155237.0,USD millions,20.8,,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+2,Microsoft Corporation,MSFT,FY2026,11,Net income,income_statement,133749.0,USD millions,31.3,,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+2,Microsoft Corporation,MSFT,FY2026,12,Diluted EPS,income_statement,17.95,USD per share,31.6,,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+2,Microsoft Corporation,MSFT,FY2026,13,Operating cash flow,cash_flow,182935.0,USD millions,34.4,,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+2,Microsoft Corporation,MSFT,FY2026,14,Cash and cash equivalents,balance_sheet,20935.0,USD millions,-30.8,,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+3,NVIDIA Corporation,NVDA,FY2026,15,Revenue,income_statement,215938.0,USD millions,65.5,,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+3,NVIDIA Corporation,NVDA,FY2026,16,Gross profit,income_statement,153463.0,USD millions,56.8,,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+3,NVIDIA Corporation,NVDA,FY2026,17,Operating income,income_statement,130387.0,USD millions,60.1,,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+3,NVIDIA Corporation,NVDA,FY2026,18,Net income,income_statement,120067.0,USD millions,64.7,,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+3,NVIDIA Corporation,NVDA,FY2026,19,Diluted EPS,income_statement,4.9,USD per share,66.7,,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+3,NVIDIA Corporation,NVDA,FY2026,20,Operating cash flow,cash_flow,102718.0,USD millions,60.3,,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+3,NVIDIA Corporation,NVDA,FY2026,21,Cash and cash equivalents,balance_sheet,10605.0,USD millions,23.5,,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
