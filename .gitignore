@@ -37,3 +37,7 @@ docs/superpowers/
 logs/
 outputs/
 *.log
+
+# Local databases
+*.db
+*.sqlite3

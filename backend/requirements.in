@@ -3,3 +3,7 @@ uvicorn[standard]
 python-multipart
 google-genai
 pypdf
+sqlalchemy
+alembic
+pymysql
+cryptography

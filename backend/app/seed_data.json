@@ -1,0 +1,434 @@
+[
+  {
+    "demo_key": "aapl-fy2026",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "company_name": "Apple Inc.",
+    "ticker": "AAPL",
+    "fiscal_period": "FY2026",
+    "executive_summary": "Fiscal year ended September 26, 2026. Revenue, operating income and net income all grew against fiscal 2025, and operating cash flow covered capital spending, buybacks and dividends.",
+    "metrics": [
+      {
+        "name": "Revenue",
+        "category": "income_statement",
+        "value": 478834.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 15.1,
+        "source_page": null
+      },
+      {
+        "name": "Gross profit",
+        "category": "income_statement",
+        "value": 233602.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 19.7,
+        "source_page": null
+      },
+      {
+        "name": "Operating income",
+        "category": "income_statement",
+        "value": 158063.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 18.8,
+        "source_page": null
+      },
+      {
+        "name": "Net income",
+        "category": "income_statement",
+        "value": 132175.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 18.0,
+        "source_page": null
+      },
+      {
+        "name": "Diluted EPS",
+        "category": "income_statement",
+        "value": 8.98,
+        "unit": "USD per share",
+        "yoy_change_pct": 20.4,
+        "source_page": null
+      },
+      {
+        "name": "Operating cash flow",
+        "category": "cash_flow",
+        "value": 145097.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 30.2,
+        "source_page": null
+      },
+      {
+        "name": "Cash and cash equivalents",
+        "category": "balance_sheet",
+        "value": 36305.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 1.0,
+        "source_page": null
+      }
+    ],
+    "risks": [
+      {
+        "category": "macroeconomic",
+        "severity": "medium",
+        "summary": "Results depend significantly on global and regional economic conditions."
+      },
+      {
+        "category": "supply_chain",
+        "severity": "high",
+        "summary": "Manufacturing and logistics rely on outsourcing partners, many located outside the U.S."
+      },
+      {
+        "category": "competition",
+        "severity": "medium",
+        "summary": "Markets are highly competitive and change quickly with technology."
+      },
+      {
+        "category": "legal_regulatory",
+        "severity": "high",
+        "summary": "Complex and changing laws, government investigations and legal proceedings could harm the business."
+      }
+    ],
+    "cashflow_items": [
+      {
+        "label": "Net cash from operating activities",
+        "amount": 145097.0,
+        "direction": "inflow"
+      },
+      {
+        "label": "Purchases of property and equipment",
+        "amount": 9041.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Repurchases of common stock",
+        "amount": 86390.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Dividends paid",
+        "amount": 15721.0,
+        "direction": "outflow"
+      }
+    ]
+  },
+  {
+    "demo_key": "msft-fy2026",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "company_name": "Microsoft Corporation",
+    "ticker": "MSFT",
+    "fiscal_period": "FY2026",
+    "executive_summary": "Fiscal year ended June 30, 2026. Revenue and profit grew, while purchases of property and equipment rose much faster than revenue.",
+    "metrics": [
+      {
+        "name": "Revenue",
+        "category": "income_statement",
+        "value": 331839.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 17.8,
+        "source_page": null
+      },
+      {
+        "name": "Gross profit",
+        "category": "income_statement",
+        "value": 225465.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 16.3,
+        "source_page": null
+      },
+      {
+        "name": "Operating income",
+        "category": "income_statement",
+        "value": 155237.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 20.8,
+        "source_page": null
+      },
+      {
+        "name": "Net income",
+        "category": "income_statement",
+        "value": 133749.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 31.3,
+        "source_page": null
+      },
+      {
+        "name": "Diluted EPS",
+        "category": "income_statement",
+        "value": 17.95,
+        "unit": "USD per share",
+        "yoy_change_pct": 31.6,
+        "source_page": null
+      },
+      {
+        "name": "Operating cash flow",
+        "category": "cash_flow",
+        "value": 182935.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 34.4,
+        "source_page": null
+      },
+      {
+        "name": "Cash and cash equivalents",
+        "category": "balance_sheet",
+        "value": 20935.0,
+        "unit": "USD millions",
+        "yoy_change_pct": -30.8,
+        "source_page": null
+      }
+    ],
+    "risks": [
+      {
+        "category": "investment",
+        "severity": "high",
+        "summary": "The cloud and AI strategy needs substantial investment and depends on customer demand that is still evolving."
+      },
+      {
+        "category": "competition",
+        "severity": "medium",
+        "summary": "Intense competition across all product and service markets."
+      },
+      {
+        "category": "cybersecurity",
+        "severity": "high",
+        "summary": "Cyberattacks and security vulnerabilities could reduce revenue, add costs and harm reputation."
+      },
+      {
+        "category": "infrastructure",
+        "severity": "medium",
+        "summary": "Outages or capacity constraints if infrastructure and the resources behind it are not secured and maintained."
+      }
+    ],
+    "cashflow_items": [
+      {
+        "label": "Net cash from operating activities",
+        "amount": 182935.0,
+        "direction": "inflow"
+      },
+      {
+        "label": "Purchases of property and equipment",
+        "amount": 115948.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Repurchases of common stock",
+        "amount": 22271.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Dividends paid",
+        "amount": 26445.0,
+        "direction": "outflow"
+      }
+    ]
+  },
+  {
+    "demo_key": "nvda-fy2026",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "company_name": "NVIDIA Corporation",
+    "ticker": "NVDA",
+    "fiscal_period": "FY2026",
+    "executive_summary": "Fiscal year ended January 25, 2026. Revenue, operating income and net income rose sharply against fiscal 2025.",
+    "metrics": [
+      {
+        "name": "Revenue",
+        "category": "income_statement",
+        "value": 215938.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 65.5,
+        "source_page": null
+      },
+      {
+        "name": "Gross profit",
+        "category": "income_statement",
+        "value": 153463.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 56.8,
+        "source_page": null
+      },
+      {
+        "name": "Operating income",
+        "category": "income_statement",
+        "value": 130387.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 60.1,
+        "source_page": null
+      },
+      {
+        "name": "Net income",
+        "category": "income_statement",
+        "value": 120067.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 64.7,
+        "source_page": null
+      },
+      {
+        "name": "Diluted EPS",
+        "category": "income_statement",
+        "value": 4.9,
+        "unit": "USD per share",
+        "yoy_change_pct": 66.7,
+        "source_page": null
+      },
+      {
+        "name": "Operating cash flow",
+        "category": "cash_flow",
+        "value": 102718.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 60.3,
+        "source_page": null
+      },
+      {
+        "name": "Cash and cash equivalents",
+        "category": "balance_sheet",
+        "value": 10605.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 23.5,
+        "source_page": null
+      }
+    ],
+    "risks": [
+      {
+        "category": "supply_chain",
+        "severity": "high",
+        "summary": "Long manufacturing lead times and uncertain supply and capacity can leave supply and demand mismatched."
+      },
+      {
+        "category": "supply_chain",
+        "severity": "medium",
+        "summary": "Dependence on third-party suppliers to manufacture, assemble, test and package products reduces control."
+      },
+      {
+        "category": "customer_concentration",
+        "severity": "high",
+        "summary": "A significant share of revenue comes from a limited number of partners, distributors and customers."
+      },
+      {
+        "category": "legal_regulatory",
+        "severity": "high",
+        "summary": "Laws and political actions, including export restrictions on products, may adversely affect the business."
+      }
+    ],
+    "cashflow_items": [
+      {
+        "label": "Net cash from operating activities",
+        "amount": 102718.0,
+        "direction": "inflow"
+      },
+      {
+        "label": "Purchases of property and equipment",
+        "amount": 6042.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Repurchases of common stock",
+        "amount": 40086.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Dividends paid",
+        "amount": 974.0,
+        "direction": "outflow"
+      }
+    ]
+  },
+  {
+    "demo_key": "googl-fy2025",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+    "company_name": "Alphabet Inc.",
+    "ticker": "GOOGL",
+    "fiscal_period": "FY2025",
+    "executive_summary": "Fiscal year ended December 31, 2025. Revenue and net income grew against 2024, alongside a large increase in purchases of property and equipment.",
+    "metrics": [
+      {
+        "name": "Revenue",
+        "category": "income_statement",
+        "value": 402836.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 15.1,
+        "source_page": null
+      },
+      {
+        "name": "Operating income",
+        "category": "income_statement",
+        "value": 129039.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 14.8,
+        "source_page": null
+      },
+      {
+        "name": "Net income",
+        "category": "income_statement",
+        "value": 132170.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 32.0,
+        "source_page": null
+      },
+      {
+        "name": "Diluted EPS",
+        "category": "income_statement",
+        "value": 10.81,
+        "unit": "USD per share",
+        "yoy_change_pct": 34.5,
+        "source_page": null
+      },
+      {
+        "name": "Operating cash flow",
+        "category": "cash_flow",
+        "value": 164713.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 31.5,
+        "source_page": null
+      },
+      {
+        "name": "Cash and cash equivalents",
+        "category": "balance_sheet",
+        "value": 30708.0,
+        "unit": "USD millions",
+        "yoy_change_pct": 30.9,
+        "source_page": null
+      }
+    ],
+    "risks": [
+      {
+        "category": "revenue_concentration",
+        "severity": "high",
+        "summary": "A significant portion of revenue comes from advertising, which depends on advertiser spending."
+      },
+      {
+        "category": "competition",
+        "severity": "medium",
+        "summary": "Intense competition requires continued innovation."
+      },
+      {
+        "category": "legal_regulatory",
+        "severity": "high",
+        "summary": "Claims, lawsuits, regulatory inquiries and enforcement actions could harm the business."
+      },
+      {
+        "category": "artificial_intelligence",
+        "severity": "medium",
+        "summary": "Issues in developing and using AI may cause reputational harm and added liability."
+      }
+    ],
+    "cashflow_items": [
+      {
+        "label": "Net cash from operating activities",
+        "amount": 164713.0,
+        "direction": "inflow"
+      },
+      {
+        "label": "Purchases of property and equipment",
+        "amount": 91447.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Repurchases of common stock",
+        "amount": 45709.0,
+        "direction": "outflow"
+      },
+      {
+        "label": "Dividends paid",
+        "amount": 10049.0,
+        "direction": "outflow"
+      }
+    ]
+  }
+]
