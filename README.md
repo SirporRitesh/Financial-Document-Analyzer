@@ -147,3 +147,17 @@ builds the Docker image and smoke-tests the running container.
 Frontend tests, from `frontend/`: `npm test` (Vitest) and `npx playwright test` (browser test
 of the built app served by FastAPI, with a fake Gemini client; run
 `npx playwright install chromium` once).
+
+### CI failure triage
+
+When the Playwright tests fail in CI,
+[scripts/analyze_playwright_failures.py](scripts/analyze_playwright_failures.py) reads their JSON
+report and asks Gemini to label each failed test `application_bug`, `test_bug`,
+`environment_issue` or `flaky_test`, with a root cause, a suggested fix and a confidence score.
+The result appears in the GitHub Actions job summary. The labels are suggestions whose accuracy
+has not been measured; they change no code and do not affect whether CI passes.
+
+It runs only if the repository has a `GEMINI_API_KEY` Actions secret, and sends Google the test
+names and error messages, which come from sample data. To run it locally after a failed run, with
+the key exported in your shell: `python scripts/analyze_playwright_failures.py` (using the
+backend's Python environment).

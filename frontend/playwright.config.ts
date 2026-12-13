@@ -7,6 +7,11 @@ const BASE = "http://127.0.0.1:8765";
 
 export default defineConfig({
   testDir: "e2e",
+  // Playwright's usual console output, plus the report scripts/analyze_playwright_failures.py reads.
+  reporter: [
+    [process.env.CI ? "dot" : "list"],
+    ["json", { outputFile: "test-results/results.json" }],
+  ],
   use: { baseURL: BASE, trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // FastAPI serves the built app and the API from one origin, as in production.
