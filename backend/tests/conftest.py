@@ -35,7 +35,8 @@ REPORT = {
 def isolate(monkeypatch):
     """No real credentials and no network: tests can never reach Gemini."""
     for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_MODEL", "DB_SSL", "DB_SSL_CA",
-                 "RATE_LIMIT_PER_VISITOR", "RATE_LIMIT_DAILY_TOTAL"):
+                 "RATE_LIMIT_PER_VISITOR", "RATE_LIMIT_DAILY_TOTAL",
+                 "CLIENT_IP_HEADER", "FRONTEND_DIST"):
         monkeypatch.delenv(name, raising=False)
 
     def loopback_only(sock, address):

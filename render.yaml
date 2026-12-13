@@ -1,0 +1,24 @@
+# Render Blueprint. Secrets (sync: false) are typed into the dashboard, never stored here.
+services:
+  - type: web
+    name: financial-document-analyzer
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      # mysql+pymysql://USER:PASSWORD@HOST:4000/DATABASE (TiDB Cloud Starter)
+      - key: DATABASE_URL
+        sync: false
+      # TLS with certificate and hostname checks; TiDB refuses plain connections.
+      - key: DB_SSL
+        value: "true"
+      # Render's edge sets this; used for the per-address rate limit.
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
