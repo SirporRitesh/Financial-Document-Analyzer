@@ -4,8 +4,8 @@ A web app and FastAPI service that sends a company financial report (PDF) to Goo
 structured data (metrics, risks, cash flow items), stores it in a database and serves it over
 a small API, with a CSV export for Power BI.
 
-**Current state:** runs locally, including as a single Docker image. Deployment files for Render
-and TiDB Cloud are included, but there is no live instance yet.
+**Live demo:** https://financial-document-analyzer-y6rf.onrender.com/ (Render's free plan sleeps
+when idle, so the first visit after a pause is slow).
 
 ![A sample report: headline figures, charts and risks](docs/web-report.png)
 
@@ -86,6 +86,10 @@ upload. Demo reports are public.
 **Limits:** 5 analyses per visitor (also counted per IP address) and 50 in total per UTC day,
 both configurable in `.env`. Uploads must be readable, unencrypted PDFs of at most 10 MB and
 100 pages.
+
+**Model:** `gemini-3.5-flash-lite` by default (`GEMINI_MODEL`). If Gemini answers 503
+(overloaded), the request is retried once and then sent to `gemini-3.6-flash`. If that fails too,
+the error says the model is overloaded. Each failed attempt is logged with its model name.
 
 **What is stored:** the data extracted from a PDF, a hash of the visitor token, and for rate
 limiting a hash of the IP address. The PDF itself and its filename are not kept, and neither

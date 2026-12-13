@@ -104,6 +104,8 @@ export function uploadErrorMessage(error: unknown): string {
     return "The analysis service couldn't read this report. Try again, or try a different PDF.";
   }
   if (status === 503) {
+    // Written by our server; it names the overloaded model and what to do next.
+    if (detail.startsWith("Upstream Gemini API")) return detail;
     return detail.includes("quota")
       ? "The analysis service is out of quota right now. Try again later. The sample reports still work."
       : "Analysis isn't set up on this server. The sample reports still work.";
