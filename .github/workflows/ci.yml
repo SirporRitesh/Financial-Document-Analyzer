@@ -56,6 +56,9 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    env:
+      # False on pull requests from forks, which get no secrets.
+      HAS_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -79,7 +82,15 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
       - run: npx playwright test
+        id: e2e
         working-directory: frontend
+      # Advice in the job summary. It never changes whether the job passes.
+      - name: Classify Playwright failures
+        if: failure() && steps.e2e.outcome == 'failure' && env.HAS_GEMINI_KEY == 'true'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/analyze_playwright_failures.py
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
