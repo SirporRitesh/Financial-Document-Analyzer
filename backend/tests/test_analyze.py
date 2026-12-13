@@ -15,7 +15,7 @@ def test_stores_and_returns_the_structured_report(client, fake_gemini):
     assert response.status_code == 201
     body = response.json()
     assert {k: body[k] for k in REPORT} == REPORT
-    assert (body["model"], body["is_demo"]) == ("gemini-3.6-flash", False)
+    assert (body["model"], body["is_demo"]) == ("gemini-3.5-flash-lite", False)
     assert client.get(f"/api/reports/{body['id']}").json() == body
 
 
@@ -33,11 +33,11 @@ def test_asks_the_model_for_json_matching_the_schema(client, fake_gemini):
 
 
 def test_model_can_be_chosen_with_an_environment_variable(client, fake_gemini, monkeypatch):
-    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("GEMINI_MODEL", "custom-model")
 
     upload(client, make_pdf())
 
-    assert fake_gemini.calls[0]["model"] == "gemini-3.5-flash-lite"
+    assert fake_gemini.calls[0]["model"] == "custom-model"
 
 
 def test_missing_key_is_a_service_error(client):

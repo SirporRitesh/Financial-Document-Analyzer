@@ -124,6 +124,11 @@ describe("upload", () => {
     [503, "The analysis service is over quota. Please try again later.", "out of quota"],
     [503, "Analysis is not configured.", "isn't set up"],
     [503, "Analysis is not configured correctly.", "isn't set up"],
+    [
+      503,
+      "Upstream Gemini API (gemini-3.6-flash) is temporarily unavailable due to high demand (503). Please retry shortly or browse the pre-seeded reports.",
+      "Upstream Gemini API (gemini-3.6-flash) is temporarily unavailable",
+    ],
     [413, "Request body too large.", "over 10 MB"],
     [400, "Encrypted PDFs are not supported.", "Encrypted PDFs are not supported."],
     [500, "Traceback: secret", "Something went wrong"],

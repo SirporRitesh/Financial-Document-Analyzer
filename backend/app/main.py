@@ -147,14 +147,27 @@ def analyze_document(
     access.reserve_analysis(token, access.client_ip(request))
 
     model = gemini.get_model()
+    failed_model = model
+
+    def log_failure(name: str, attempt: int, error: Exception) -> None:
+        nonlocal failed_model
+        failed_model = name
+        logger.error(
+            "analysis failed id=%s model=%s attempt=%d error=%s status=%s reason=%s",
+            request_id, name, attempt, type(error).__name__,
+            getattr(error, "code", None), getattr(error, "status", None),
+        )
+
     try:
-        data = gemini.analyze(api_key, model, pdf, query)
+        data, model = gemini.analyze(api_key, model, pdf, query, log_failure)
     except Exception as error:
         code = getattr(error, "code", None)
-        logger.error(
-            "analysis failed id=%s error=%s status=%s reason=%s",
-            request_id, type(error).__name__, code, getattr(error, "status", None),
-        )
+        if gemini.is_overloaded(error):
+            raise HTTPException(
+                503,
+                f"Upstream Gemini API ({failed_model}) is temporarily unavailable due to high "
+                "demand (503). Please retry shortly or browse the pre-seeded reports.",
+            ) from None
         if code == 429:
             raise HTTPException(
                 503, "The analysis service is over quota. Please try again later."
@@ -175,8 +188,8 @@ def analyze_document(
         secure=request.url.scheme == "https",
     )
     logger.info(
-        "analysis done id=%s bytes=%d seconds=%.2f",
-        request_id, len(pdf), time.perf_counter() - started,
+        "analysis done id=%s model=%s bytes=%d seconds=%.2f",
+        request_id, model, len(pdf), time.perf_counter() - started,
     )
     return body
 
