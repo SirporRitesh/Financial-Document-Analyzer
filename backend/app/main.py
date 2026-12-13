@@ -4,6 +4,7 @@ import time
 import uuid
 from collections import Counter
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from sqlalchemy import or_, select
@@ -16,6 +17,10 @@ from app.web import Guard
 MAX_QUERY_LENGTH = 2000
 # The file plus the multipart framing and the query field.
 MAX_BODY_SIZE = MAX_FILE_SIZE + 64 * 1024
+# The built web app (`npm run build`), served from the same origin as the API.
+FRONTEND_DIST = Path(
+    os.getenv("FRONTEND_DIST") or Path(__file__).resolve().parents[2] / "frontend" / "dist"
+)
 
 # Logs go to stdout only. Never log keys, URLs, filenames, queries, document
 # contents or exception messages: any of them can carry user data or secrets.
@@ -82,11 +87,6 @@ def _visible_to(request: Request):
     return or_(db.Report.is_demo, db.Report.owner_hash == access.digest(token))
 
 
-@app.get("/")
-def root():
-    return {"message": "Financial Document Analyzer API is running"}
-
-
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
@@ -144,7 +144,7 @@ def analyze_document(
         raise HTTPException(503, "Analysis is not configured.")
 
     token = access.read_token(request) or access.new_token()
-    access.reserve_analysis(token, request.client.host if request.client else "")
+    access.reserve_analysis(token, access.client_ip(request))
 
     model = gemini.get_model()
     try:
@@ -179,3 +179,14 @@ def analyze_document(
         request_id, len(pdf), time.perf_counter() - started,
     )
     return body
+
+
+if (FRONTEND_DIST / "index.html").is_file():
+    # Checked only after every route above (and /docs). The app uses hash routes, so
+    # there is no fallback page: unknown paths, /api ones included, stay 404.
+    app.frontend("/", directory=FRONTEND_DIST, fallback=None)
+else:
+
+    @app.get("/")
+    def root():
+        return {"message": "Financial Document Analyzer API is running"}

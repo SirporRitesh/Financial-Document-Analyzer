@@ -1,0 +1,14 @@
+# Nothing enters the build context unless it is listed, so .env files, databases and
+# private notes cannot end up in an image.
+**
+!backend/requirements.txt
+!backend/app
+!backend/alembic
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+**/__pycache__
+**/.env*
+**/*.db

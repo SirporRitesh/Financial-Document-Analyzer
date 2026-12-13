@@ -20,6 +20,18 @@ def read_token(request: Request) -> str | None:
     return token if token and _TOKEN.fullmatch(token) else None
 
 
+def client_ip(request: Request) -> str:
+    """The caller's address, for rate limiting.
+
+    Behind a proxy, CLIENT_IP_HEADER names a header that the proxy itself sets.
+    X-Forwarded-For will not do: a client can put anything at the front of it.
+    """
+    header = os.getenv("CLIENT_IP_HEADER")
+    if header and request.headers.get(header):
+        return request.headers[header]
+    return request.client.host if request.client else ""
+
+
 def new_token() -> str:
     return secrets.token_urlsafe(32)
 

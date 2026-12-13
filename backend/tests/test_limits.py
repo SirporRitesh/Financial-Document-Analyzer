@@ -18,6 +18,26 @@ def test_dropping_the_token_does_not_reset_the_allowance(fake_gemini, monkeypatc
     assert upload(new_client(), make_pdf()).status_code == 429
 
 
+def test_behind_a_proxy_the_address_comes_from_the_configured_header(fake_gemini, monkeypatch):
+    monkeypatch.setenv("RATE_LIMIT_PER_VISITOR", "1")
+    monkeypatch.setenv("CLIENT_IP_HEADER", "CF-Connecting-IP")
+
+    def from_address(ip):
+        return upload(new_client(), make_pdf(), headers={"CF-Connecting-IP": ip}).status_code
+
+    assert [from_address("192.0.2.1"), from_address("192.0.2.1")] == [201, 429]
+    assert from_address("192.0.2.2") == 201
+
+
+def test_address_headers_are_ignored_unless_configured(fake_gemini, monkeypatch):
+    monkeypatch.setenv("RATE_LIMIT_PER_VISITOR", "1")
+
+    def from_address(ip):
+        return upload(new_client(), make_pdf(), headers={"CF-Connecting-IP": ip}).status_code
+
+    assert [from_address("192.0.2.1"), from_address("192.0.2.2")] == [201, 429]
+
+
 def test_there_is_a_daily_cap_across_all_visitors(client, fake_gemini, monkeypatch):
     monkeypatch.setenv("RATE_LIMIT_DAILY_TOTAL", "1")
 

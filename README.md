@@ -4,9 +4,33 @@ A web app and FastAPI service that sends a company financial report (PDF) to Goo
 structured data (metrics, risks, cash flow items), stores it in a database and serves it over
 a small API, with a CSV export for Power BI.
 
-**Current state:** runs locally. Deployment is planned and not done yet.
+**Current state:** runs locally, including as a single Docker image. Deployment files for Render
+and TiDB Cloud are included, but there is no live instance yet.
 
-## Run it
+![A sample report: headline figures, charts and risks](docs/web-report.png)
+
+## Architecture
+
+```
+browser ──> FastAPI (one container) ──> SQLite / MySQL 8 / TiDB Cloud
+              /         React app          │
+              /api/*    JSON and CSV       └─> CSV export ──> Power BI Desktop
+              /docs     API reference
+                 └──> Google Gemini (uploads only)
+```
+
+## Run it with Docker
+
+```bash
+docker build -t financial-analyzer .
+docker run --rm -p 8000:8000 financial-analyzer
+```
+
+Open http://127.0.0.1:8000. The four sample reports are there without any configuration; to upload
+your own, add `-e GEMINI_API_KEY` with the key exported in your shell. Data is in SQLite inside
+the container and is lost when it is removed.
+
+## Run it from source
 
 Needs Python 3.11 and a [Gemini API key](https://aistudio.google.com/apikey).
 
@@ -32,8 +56,9 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. `npm run build` writes static files to `frontend/dist/`; FastAPI does
-not serve them yet.
+Open http://127.0.0.1:5173. After `npm run build`, restart the API and it serves the built app
+itself at http://127.0.0.1:8000. Pages use hash URLs (`/#/reports/1`), so no rewrite rules are
+needed.
 
 ## Power BI dashboard
 
@@ -75,7 +100,27 @@ SQLite by default (`fintrack.db`). For MySQL 8 or TiDB Cloud set `DATABASE_URL` 
 `DB_SSL=true` (see [.env.example](.env.example)). The server applies Alembic migrations and adds
 the demo reports when it starts; `python -m app.seed` in `backend/` does the same by hand.
 
+| Table | Holds |
+|---|---|
+| `reports` | Company, period, summary, source link, and the owner's token hash |
+| `financial_metrics` | Many per report: name, category, value, unit, year-on-year change, page |
+| `risk_assessments` | Many per report: category, severity, summary |
+| `cashflow_items` | Many per report: label, amount, direction |
+| `analysis_usage` | Hashes for the daily limits |
+
 `v_financial_analytics_summary` is a SQL view with one row per metric, which the CSV export reads.
+
+## Deploy (Render and TiDB Cloud Starter)
+
+1. In TiDB Cloud, create a Starter cluster and a database in it (`CREATE DATABASE fintrack;`).
+2. In Render, create a Blueprint from this repository; it reads [render.yaml](render.yaml).
+3. Enter the two secrets Render asks for: `GEMINI_API_KEY`, and `DATABASE_URL` as
+   `mysql+pymysql://USER:PASSWORD@HOST:4000/fintrack` (percent-encode special characters in the
+   password). TLS with certificate and hostname checks is already on (`DB_SSL=true`).
+
+The container applies migrations and adds the sample reports at startup. Set both secrets:
+without `DATABASE_URL` it falls back to SQLite, which Render discards on every restart. Render's
+free plan sleeps when idle, so the first request after a pause is slow.
 
 ## Demo data
 
@@ -92,7 +137,9 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-Tests use a fake Gemini client and need no API key. CI runs them on SQLite and MySQL 8.
+Tests use a fake Gemini client and need no API key. CI runs them on SQLite and MySQL 8, and
+builds the Docker image and smoke-tests the running container.
 
 Frontend tests, from `frontend/`: `npm test` (Vitest) and `npx playwright test` (browser test
-against the real API with a fake Gemini client; run `npx playwright install chromium` once).
+of the built app served by FastAPI, with a fake Gemini client; run
+`npx playwright install chromium` once).
